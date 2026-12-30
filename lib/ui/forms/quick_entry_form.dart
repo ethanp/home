@@ -78,12 +78,11 @@ class _QuickEntryFormState() extends HomeFormState<QuickEntryForm> {
   );
 
   Widget _willSave(QuickEntry entry, Household household, CalendarDay today) =>
-      ECard(
+      EPanel(
+        title: 'Will save',
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Will save', style: EText.sectionTitle),
-            ELayout.vSpace.sm,
             _reading('Thing', entry.thing?.name ?? 'The whole home'),
             if (entry.matchedWords != null)
               _reading('', 'Matched from "${entry.matchedWords}"', isAside: true),

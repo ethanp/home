@@ -1,7 +1,8 @@
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A titled card on a page, with an optional small text button at its right.
+/// A titled section of a page, with an optional small text button in its top
+/// line.
 class const HomeSection({
   super.key,
   required final String title,
@@ -12,34 +13,27 @@ class const HomeSection({
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: ELayout.spaceMd),
-    child: ECard(
-      padding: const EdgeInsets.fromLTRB(
-        ELayout.spaceLg,
-        ELayout.spaceMd,
-        ELayout.spaceLg,
-        ELayout.spaceMd,
-      ),
+    child: EPanel(
+      title: title,
+      status: actionLabel == null ? null : _action(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [_header(), ELayout.vSpace.xs, ...children],
+        children: children,
       ),
     ),
   );
 
-  Widget _header() => Row(
-    children: [
-      Expanded(child: Text(title, style: EText.sectionTitle)),
-      if (actionLabel != null)
-        TextButton(
-          onPressed: onAction,
-          style: TextButton.styleFrom(
-            visualDensity: VisualDensity.compact,
-            foregroundColor: EColors.accentGlow,
-            textStyle: EText.label.medium,
-          ),
-          child: Text(actionLabel!),
-        ),
-    ],
+  Widget _action() => TextButton(
+    onPressed: onAction,
+    style: TextButton.styleFrom(
+      visualDensity: VisualDensity.compact,
+      padding: const EdgeInsets.symmetric(horizontal: ELayout.spaceXs),
+      minimumSize: Size.zero,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      foregroundColor: EColors.accentGlow,
+      textStyle: EText.label.medium,
+    ),
+    child: Text(actionLabel!),
   );
 }
 

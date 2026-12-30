@@ -92,10 +92,10 @@ void main() {
   ) async {
     await tester.launchHome(macWindow);
     expect(find.text('Timeline'), findsOneWidget);
-    expect(find.text('Estimates'), findsOneWidget);
+    expect(find.text('ESTIMATES'), findsOneWidget);
     await tester.tap(find.text('Bicycle').first);
     await tester.pumpAndSettle();
-    expect(find.text('Estimates'), findsNothing);
+    expect(find.text('ESTIMATES'), findsNothing);
     await tester.tap(find.byTooltip('Search'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'plumbing');
