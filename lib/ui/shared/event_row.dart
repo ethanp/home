@@ -3,7 +3,7 @@ import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../model/household.dart';
-import '../../model/iso_day.dart';
+import '../../model/day_wording.dart';
 import '../../model/timeline_event.dart';
 import '../forms/estimate_form.dart';
 import '../forms/log_entry_form.dart';

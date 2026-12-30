@@ -1,13 +1,15 @@
+import 'package:ethan_sync/ethan_sync.dart';
+
 import '../model/business.dart';
 import '../model/estimate.dart';
 import '../model/home_note.dart';
 import '../model/home_record.dart';
 import '../model/household.dart';
 import '../model/log_entry.dart';
+import '../model/repeat_interval.dart';
 import '../model/thing.dart';
 import '../model/thing_icon.dart';
 import '../model/todo.dart';
-import 'agent_field.dart';
 
 /// The kinds of record an agent can add, edit and delete, with the fields of
 /// each. `scripts/home_mcp.mjs` offers the same fields as tool arguments.
@@ -72,7 +74,12 @@ class const AgentRecordKind({
       _thing(),
       AgentField.text('title', 'title', isRequired: true),
       AgentField.day('dueOn', 'due_on'),
-      AgentField.months('repeatMonths', 'repeat_months'),
+      AgentField.wholeNumber(
+        'repeatMonths',
+        'repeat_months',
+        min: 1,
+        max: RepeatInterval.maxMonths,
+      ),
       AgentField.text('waitingReason', 'waiting_reason'),
       AgentField.text('note', 'note'),
       AgentField.day('completedOn', 'completed_on'),
@@ -216,7 +223,7 @@ class const AgentRecordKind({
   /// The record a row makes, once everything it points at exists.
   HomeRecord _checked(Map<String, Object?> row, Household household) {
     for (final field in fields) {
-      final HomeTable? table = field.refersTo;
+      final Enum? table = field.refersTo;
       final Object? id = row[field.column];
       if (table == null || id == null) continue;
       all

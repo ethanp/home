@@ -8,7 +8,7 @@ import '../../data/home_providers.dart';
 import '../../model/estimate.dart';
 import '../../model/home_record.dart';
 import '../../model/household.dart';
-import '../../model/iso_day.dart';
+import '../../model/day_wording.dart';
 import '../../model/log_entry.dart';
 import '../../model/thing.dart';
 import '../../model/todo.dart';

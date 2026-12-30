@@ -59,24 +59,13 @@ class const FormShell({
   );
 
   Future<void> _confirmDelete(BuildContext context) async {
-    final bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Delete this?'),
-        content: const Text('It goes away on every device.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+    final bool confirmed = await context.confirm(
+      title: 'Delete this?',
+      message: 'It goes away on every device.',
+      actionLabel: 'Delete',
+      isDestructive: true,
     );
-    if (confirmed ?? false) onDelete!();
+    if (confirmed) onDelete!();
   }
 }
 

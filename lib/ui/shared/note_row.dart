@@ -2,7 +2,7 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../model/home_note.dart';
-import '../../model/iso_day.dart';
+import '../../model/day_wording.dart';
 import '../forms/note_form.dart';
 import 'home_place.dart';
 

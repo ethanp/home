@@ -1,6 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:home/model/iso_day.dart';
+import 'package:home/model/day_wording.dart';
 import 'package:home/model/repeat_interval.dart';
 import 'package:home/model/todo.dart';
 

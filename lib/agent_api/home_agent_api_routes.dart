@@ -10,7 +10,6 @@ import '../model/business.dart';
 import '../model/home_record.dart';
 import '../model/home_search.dart';
 import '../model/household.dart';
-import '../model/iso_day.dart';
 import '../model/log_entry.dart';
 import '../model/thing.dart';
 import '../model/todo.dart';
@@ -141,7 +140,8 @@ class HomeAgentApiRoutes({required final ProviderContainer container}) {
 
   Future<Response> _completeTodo(Request request, String todoId) async {
     final Map<String, dynamic> given = await request.readJsonObject();
-    final CalendarDay? nextDueOn = _optionalDay(given.remove('nextDueOn'));
+    final CalendarDay? nextDueOn = given.optionalValue('nextDueOn')?.day;
+    given.remove('nextDueOn');
     final HomeDao dao = await _dao;
     final Household household = await dao.readHousehold();
     final todo = AgentRecordKind.todos.recordIn(household, todoId) as Todo;
@@ -167,13 +167,6 @@ class HomeAgentApiRoutes({required final ProviderContainer container}) {
         todo.doneOn(entry.happenedOn, nextDueOn: nextDueOn),
       ),
     });
-  }
-
-  CalendarDay? _optionalDay(Object? given) {
-    if (given == null) return null;
-    final CalendarDay? day = given is String ? given.asCalendarDay : null;
-    return day ??
-        (throw ArgumentError('"nextDueOn" must be a date like 2026-03-08.'));
   }
 
   Future<Response> _setBusinessThings(

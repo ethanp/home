@@ -1,7 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'home_record.dart';
-import 'iso_day.dart';
 import 'repeat_interval.dart';
 
 /// Something to do, on a date or in the backlog. One with a [repeat] is never

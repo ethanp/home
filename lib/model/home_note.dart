@@ -1,7 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'home_record.dart';
-import 'iso_day.dart';
 
 /// A note on a thing, a business, or neither (the home as a whole).
 class const HomeNote({

@@ -2,7 +2,7 @@ import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../model/iso_day.dart';
+import '../../model/day_wording.dart';
 
 /// A form's label over its control.
 class const LabeledField({

@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../model/business.dart';
 import '../../model/household.dart';
-import '../../model/iso_day.dart';
+import '../../model/day_wording.dart';
 import '../shared/home_place.dart';
 
 /// Businesses under what they do, each with its last contact and a call

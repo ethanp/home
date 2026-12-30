@@ -1,7 +1,6 @@
 import 'package:ethan_utils/ethan_utils.dart';
 
 import 'home_record.dart';
-import 'iso_day.dart';
 
 /// Something that happened, on a day.
 class const LogEntry({
