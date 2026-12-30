@@ -1,3 +1,4 @@
+import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_ui/ethan_ui.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,7 +55,15 @@ class _HomePanesState() extends State<HomePanes> {
                   ),
                 ),
                 const VerticalDivider(width: 1, color: EColors.border),
-                Expanded(child: _middlePane(context, place, household, today)),
+                Expanded(
+                  child: _middlePane(
+                    context,
+                    place,
+                    household,
+                    today,
+                    isRightmost: !hasTimelinePane,
+                  ),
+                ),
                 if (hasTimelinePane) ...[
                   const VerticalDivider(width: 1, color: EColors.border),
                   SizedBox(
@@ -94,8 +103,9 @@ class _HomePanesState() extends State<HomePanes> {
     BuildContext context,
     HomePlace place,
     Household household,
-    CalendarDay today,
-  ) {
+    CalendarDay today, {
+    required bool isRightmost,
+  }) {
     switch (place) {
       case ThingPlace(:final thingId):
         final Thing thing = household.thingById(thingId)!;
@@ -110,6 +120,7 @@ class _HomePanesState() extends State<HomePanes> {
             hint: 'Add to ${thing.name.toLowerCase()}',
             thingId: thing.id,
           ),
+          holdsFeedbackButton: isRightmost,
           child: _scrolling(
             ThingDetail(thing: thing, household: household, today: today),
             key: ValueKey(thing.id),
@@ -124,6 +135,7 @@ class _HomePanesState() extends State<HomePanes> {
             Icons.edit_outlined,
             BusinessForm(business: business),
           ),
+          holdsFeedbackButton: isRightmost,
           child: _scrolling(
             BusinessDetail(business: business, household: household),
             key: ValueKey(business.id),
@@ -133,6 +145,7 @@ class _HomePanesState() extends State<HomePanes> {
         return _Pane(
           title: 'Businesses',
           action: const _PaneAction('New business', Icons.add, BusinessForm()),
+          holdsFeedbackButton: isRightmost,
           child: household.businesses.isEmpty
               ? const EEmptyState(
                   title: 'No businesses yet',
@@ -153,6 +166,9 @@ class _HomePanesState() extends State<HomePanes> {
   ) => _Pane(
     title: 'Timeline',
     action: const _PaneAction('New todo', Icons.add, TodoForm()),
+    // Rightmost whenever it shows: its own pane in a wide window, else alone
+    // in the middle.
+    holdsFeedbackButton: true,
     child: TimelineList(household: household, today: today),
   );
 
@@ -172,6 +188,10 @@ class const _Pane({
   required final _PaneAction action,
   required final Widget child,
   final Widget? footer,
+
+  /// True for the pane at the window's top right, where the app's
+  /// [FeedbackButton] sits.
+  required final bool holdsFeedbackButton,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
@@ -200,6 +220,7 @@ class const _Pane({
               onPressed: () =>
                   HomeNavigation.openForm<Object>(context, action.form),
             ),
+            if (holdsFeedbackButton) const FeedbackButton(),
           ],
         ),
       ),
