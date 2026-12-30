@@ -1,3 +1,4 @@
+import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:powersync/sqlite_async.dart';
 
@@ -60,7 +61,7 @@ class HomeDao(final SqliteConnection _localDatabase) {
   /// estimates and open todos go with it, its log and notes stay as history.
   Future<void> remove(HomeRecord record) =>
       _localDatabase.writeTransaction((tx) async {
-        await _removeWhere(tx, record.table, 'id = ?', record.id);
+        await tx.softDelete(record.table.tableName, record.id);
         switch (record.table) {
           case HomeTable.things:
             for (final table in const [
@@ -68,20 +69,20 @@ class HomeDao(final SqliteConnection _localDatabase) {
               HomeTable.estimates,
               HomeTable.thingBusinesses,
             ]) {
-              await _removeWhere(tx, table, 'thing_id = ?', record.id);
+              await tx.softDeleteWhere(table.tableName, 'thing_id = ?', [
+                record.id,
+              ]);
             }
-            await _removeWhere(
-              tx,
-              HomeTable.todos,
+            await tx.softDeleteWhere(
+              HomeTable.todos.tableName,
               'thing_id = ? AND completed_on IS NULL',
-              record.id,
+              [record.id],
             );
           case HomeTable.businesses:
-            await _removeWhere(
-              tx,
-              HomeTable.thingBusinesses,
+            await tx.softDeleteWhere(
+              HomeTable.thingBusinesses.tableName,
               'business_id = ?',
-              record.id,
+              [record.id],
             );
           case _:
         }
@@ -95,44 +96,12 @@ class HomeDao(final SqliteConnection _localDatabase) {
     CalendarDay? nextDueOn,
   }) => save([entry, todo.doneOn(entry.happenedOn, nextDueOn: nextDueOn)]);
 
-  Future<void> _saveIn(SqliteWriteContext tx, HomeRecord record) async {
-    final String tableName = record.table.tableName;
-    final String now = _now();
-    final Map<String, Object?> columns = {
-      ...record.columns,
-      'updated_at': now,
-      'is_deleted': 0,
-    };
-    final existingRow = await tx.getOptional(
-      'SELECT id FROM $tableName WHERE id = ?',
-      [record.id],
-    );
-    if (existingRow != null) {
-      await tx.execute(
-        'UPDATE $tableName SET '
-        '${columns.keys.map((column) => '$column = ?').join(', ')} '
-        'WHERE id = ?',
-        [...columns.values, record.id],
-      );
-      return;
-    }
-    await tx.execute(
-      'INSERT INTO $tableName (id, created_at, ${columns.keys.join(', ')}) '
-      'VALUES (?, ?${', ?' * columns.length})',
-      [record.id, now, ...columns.values],
+  Future<void> _saveIn(SqliteWriteContext tx, HomeRecord record) {
+    final String now = DateTime.now().toUtc().toIso8601String();
+    return tx.upsert(
+      record.table.tableName,
+      {'id': record.id, ...record.columns, 'updated_at': now, 'is_deleted': 0},
+      onlyWhenNew: {'created_at': now},
     );
   }
-
-  Future<void> _removeWhere(
-    SqliteWriteContext tx,
-    HomeTable table,
-    String condition,
-    String id,
-  ) => tx.execute(
-    'UPDATE ${table.tableName} SET is_deleted = 1, updated_at = ? '
-    'WHERE $condition AND is_deleted = 0',
-    [_now(), id],
-  );
-
-  static String _now() => DateTime.now().toUtc().toIso8601String();
 }
