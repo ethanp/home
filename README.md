@@ -40,7 +40,7 @@ It can list what needs doing, search, open a thing, add or edit any record, mark
 
 ## Setup
 
-The app needs three sibling folders beside it. [`ethan_ui`](https://github.com/ethanp/ethan_ui) and [`ethan_utils`](https://github.com/ethanp/ethan_utils) are the interface kit and Dart helpers. `ethan_sync` is the sync layer over [PowerSync](https://www.powersync.com).
+The app needs three sibling folders beside it. [`ethan_ui`](https://github.com/ethanp/ethan_ui) and [`ethan_utils`](https://github.com/ethanp/ethan_utils) are the interface kit and Dart helpers. `ethan_sync` is the sync layer over [PowerSync](https://www.powersync.com). It is not public yet, so you can read this source but not build it without that folder.
 
 1. Run Postgres, PowerSync and PostgREST. `db/` has the schema, the sync rules and the ports.
 2. Copy `.env.example` to `.env` and fill it in. It is ignored by git.
