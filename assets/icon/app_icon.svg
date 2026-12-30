@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="backdrop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CBF5A"/><stop offset="0.45" stop-color="#4E9447"/><stop offset="1" stop-color="#1F6138"/>
+    </linearGradient>
+    <linearGradient id="cutout" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="850">
+      <stop offset="0" stop-color="#5E9F4A"/><stop offset="1" stop-color="#1F6138"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDFCFA"/><stop offset="1" stop-color="#EFEDEA"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#F1EFEC"/><stop offset="1" stop-color="#CFCBC5"/>
+    </linearGradient>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0B2A16" flood-opacity="0.45"/>
+      <feDropShadow dx="0" dy="30" stdDeviation="28" flood-color="#0B2A16" flood-opacity="0.42"/>
+    </filter>
+    <filter id="ringShadow" x="-60%" y="-30%" width="220%" height="170%">
+      <feDropShadow dx="3" dy="7" stdDeviation="5" flood-color="#0B2A16" flood-opacity="0.45"/>
+    </filter>
+    <filter id="recessed" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feOffset in="SourceAlpha" dx="0" dy="11" result="moved"/>
+      <feGaussianBlur in="moved" stdDeviation="8" result="soft"/>
+      <feComposite in="SourceAlpha" in2="soft" operator="out" result="inner"/>
+      <feFlood flood-color="#06200F" flood-opacity="0.75"/>
+      <feComposite in2="inner" operator="in" result="shade"/>
+      <feOffset in="SourceAlpha" dx="0" dy="4" result="lipBase"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.95"/>
+      <feComposite in2="lipBase" operator="in" result="lip"/>
+      <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+    <filter id="raised" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#06200F" flood-opacity="0.55"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0.22 -0.05"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#backdrop)"/>
+
+  <rect x="182" y="206" width="660" height="664" rx="128" fill="url(#paper)" filter="url(#lift)"/>
+  <rect x="182" y="206" width="660" height="664" rx="128" fill="#fff" filter="url(#grain)" opacity="0.35"/>
+
+  <g fill="url(#cutout)" filter="url(#recessed)">
+    <circle cx="375" cy="258" r="34"/><circle cx="512" cy="258" r="34"/><circle cx="649" cy="258" r="34"/>
+  </g>
+  <g fill="url(#ring)" filter="url(#ringShadow)">
+    <rect x="354" y="156" width="42" height="112" rx="21"/>
+    <rect x="491" y="156" width="42" height="112" rx="21"/>
+    <rect x="628" y="156" width="42" height="112" rx="21"/>
+  </g>
+
+  <path filter="url(#recessed)" fill="url(#cutout)" stroke="url(#cutout)" stroke-width="26" stroke-linejoin="round"
+    d="M512 344 L742 524 L690 524 L690 706 L334 706 L334 524 L282 524 L348 472 L348 388 L406 388 L406 427 Z"/>
+
+  <g filter="url(#raised)" transform="translate(512 586) rotate(45)">
+    <path fill="url(#paper)" d="M-21 -46 L-21 86 A21 21 0 0 0 21 86 L21 -46 A56 56 0 0 0 26 -146 L26 -100 L0 -84 L-26 -100 L-26 -146 A56 56 0 0 0 -21 -46 Z"
+      stroke="#F6F4F1" stroke-width="8" stroke-linejoin="round" transform="translate(0 26)"/>
+  </g>
+
+  <g filter="url(#recessed)">
+    <rect x="300" y="770" width="280" height="34" rx="17" fill="url(#cutout)"/>
+    <path d="M642 786 L674 818 L734 750" fill="none" stroke="url(#cutout)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M480 770 L563 770 A17 17 0 0 1 563 804 L480 804 Z" fill="#8CBF5A" opacity="0.55"/>
+</svg>

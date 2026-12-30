@@ -1,0 +1,51 @@
+# PowerSync Open Edition Configuration for home
+
+replication:
+  connections:
+    - type: postgresql
+      hostname: postgres
+      port: 5432
+      database: home
+      username: home
+      password: !env PS_PG_PASSWORD
+      sslmode: disable
+      id: home
+
+storage:
+  type: postgresql
+  hostname: postgres
+  port: 5432
+  database: home
+  username: home
+  password: !env PS_PG_PASSWORD
+  sslmode: disable
+
+client_auth:
+  jwks:
+    keys:
+      - kty: oct
+        kid: home-dev-key
+        k: !env PS_JWT_KEY
+        alg: HS256
+  audience:
+    - powersync
+
+sync_rules:
+  content: |
+    bucket_definitions:
+      home_global:
+        priority: 0
+        data:
+          - SELECT * FROM things
+          - SELECT * FROM thing_facts
+          - SELECT * FROM todos
+          - SELECT * FROM log_entries
+          - SELECT * FROM estimates
+          - SELECT * FROM businesses
+          - SELECT * FROM thing_businesses
+          - SELECT * FROM notes
+
+telemetry:
+  disable_telemetry_sharing: true
+
+port: 8080

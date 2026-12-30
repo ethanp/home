@@ -1,0 +1,32 @@
+# What Line age in Workbench counts in this repo, by what the code is for.
+# Only the paths listed here count, and each file goes to the first match.
+user_code:
+  Tests:
+    - test
+  Type what happened:
+    - lib/model/quick_entry*
+    - lib/ui/forms/quick_entry_form.dart
+  Agent API and MCP server:
+    - lib/agent_api
+    - scripts/home_mcp.mjs
+  Add and edit records:
+    - lib/ui/forms
+  Things and their pages:
+    - lib/ui/things
+  Timeline:
+    - lib/ui/timeline
+    - lib/model/timeline_event.dart
+  Businesses:
+    - lib/ui/businesses
+    - lib/model/business.dart
+  Search:
+    - lib/ui/search
+    - lib/model/home_search.dart
+  Records:
+    - lib/model
+  Saved data and sync:
+    - lib/data
+    - db
+    - scripts
+  App shell and shared UI:
+    - lib
