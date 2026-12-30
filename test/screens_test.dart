@@ -102,7 +102,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Example Plumbing').last);
     await tester.pumpAndSettle();
-    expect(find.text('Would I use them again?'), findsOneWidget);
+    expect(find.text('WOULD I USE THEM AGAIN?'), findsOneWidget);
     expect(find.text('Search'), findsNothing);
   });
 }
