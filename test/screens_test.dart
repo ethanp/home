@@ -42,7 +42,7 @@ void main() {
     final entry = dao.household.logEntries.last;
     expect(entry.title, 'Tightened the bicycle brakes');
     expect((entry.thingId, entry.costCents), ('bicycle', 1200));
-  });
+  }, tags: 'smoke');
 
   testWidgets('picking a fix leaves the backlog and a todo to do it', (
     tester,
