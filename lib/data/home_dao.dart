@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:powersync/sqlite_async.dart';
@@ -97,7 +98,7 @@ class HomeDao(final SqliteConnection _localDatabase) {
   }) => save([entry, todo.doneOn(entry.happenedOn, nextDueOn: nextDueOn)]);
 
   Future<void> _saveIn(SqliteWriteContext tx, HomeRecord record) {
-    final String now = DateTime.now().toUtc().toIso8601String();
+    final String now = clock.now().toUtc().toIso8601String();
     return tx.upsert(
       record.table.tableName,
       {'id': record.id, ...record.columns, 'updated_at': now, 'is_deleted': 0},

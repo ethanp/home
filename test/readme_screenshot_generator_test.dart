@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/launch_home.dart';
 
 /// Writes the README screenshots over the invented home in
-/// `support/sample_household.dart`. They carry today's dates, so they are
+/// `support/sample_household.dart`, dated at the screenshot moment. They are
 /// only ever written, never compared:
 ///
 ///     flutter test --update-goldens test/readme_screenshot_generator_test.dart
@@ -40,14 +40,14 @@ void main() {
     textScale: 1,
   );
 
-  testWidgets('mac', (tester) async {
+  testWidgetsAtScreenshotMoment('mac', (tester) async {
     await tester.launchHome(macWindow);
     await capture(tester, 'mac');
     await tapAndSettle(tester, find.text('Filters').first);
     await capture(tester, 'mac-filters');
   }, skip: !autoUpdateGoldenFiles);
 
-  testWidgets('phone', (tester) async {
+  testWidgetsAtScreenshotMoment('phone', (tester) async {
     await tester.launchHome(phone);
     await capture(tester, 'things');
     await tapAndSettle(tester, find.widgetWithText(ThingTile, 'Water heater'));
@@ -56,7 +56,7 @@ void main() {
     await capture(tester, 'timeline');
   }, skip: !autoUpdateGoldenFiles);
 
-  testWidgets('quick entry', (tester) async {
+  testWidgetsAtScreenshotMoment('quick entry', (tester) async {
     await tester.launchHome(phone);
     await tapAndSettle(tester, find.text('What happened?'));
     await tester.enterText(

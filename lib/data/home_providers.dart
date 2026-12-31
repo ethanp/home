@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:ethan_sync/ethan_sync.dart';
 import 'package:ethan_utils/ethan_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,7 +22,7 @@ final householdProvider = StreamProvider<Household>((ref) async* {
 final todayProvider = Provider<CalendarDay>((ref) {
   final CalendarDay today = CalendarDay.today();
   final untilMidnight = Timer(
-    today.plusDays(1).localMidnight.difference(DateTime.now()) +
+    today.plusDays(1).localMidnight.difference(clock.now()) +
         const Duration(seconds: 1),
     ref.invalidateSelf,
   );
